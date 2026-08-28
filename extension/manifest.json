@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "ListingPilot — AI Listing Optimizer",
+  "version": "0.1.0",
+  "description": "Score and optimize Amazon listings for AI shopping search (Alexa for Shopping, ChatGPT, Perplexity) in one click.",
+  "permissions": ["storage"],
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.amazon.com/*",
+        "https://www.amazon.co.uk/*",
+        "https://www.amazon.de/*",
+        "https://www.amazon.fr/*",
+        "https://www.amazon.co.jp/*",
+        "https://www.amazon.ca/*"
+      ],
+      "js": ["content/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html"
+  }
+}
